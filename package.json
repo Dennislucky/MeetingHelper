@@ -1,0 +1,13 @@
+{
+  "name": "lw-meeting-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "start:api": "node server/index.js",
+    "start:web": "node frontend/server.js",
+    "install:py": "pip install -r requirements.txt",
+    "download:models": "python server/download_models.py"
+  }
+}

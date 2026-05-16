@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>视频会议助手</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <script>
+      window.__APP_CONFIG__ = {
+        apiBaseUrl: "http://localhost:3000",
+      };
+    </script>
+
+    <main class="app-shell">
+      <section class="hero-band">
+        <h1>视频会议助手</h1>
+        <div class="hero-status">
+          <span id="backendStatus" class="status">连接后端中</span>
+          <span id="modelStatus" class="status muted">模型状态读取中</span>
+        </div>
+      </section>
+
+      <main class="app">
+        <section class="left-pane">
+          <section class="media-card">
+            <div class="media-box compact-media-box">
+              <video id="meetingVideo" controls playsinline hidden></video>
+              <audio id="meetingAudio" controls hidden></audio>
+              <div id="mediaEmpty" class="media-empty media-empty-minimal" aria-hidden="true">
+                <div class="media-orb"></div>
+              </div>
+            </div>
+            <div class="controls compact-controls">
+              <label class="file-button">
+                选择音频 / 视频
+                <input id="mediaFile" type="file" accept="audio/*,video/*" />
+              </label>
+              <button id="transcribeBtn" type="button" disabled>大模型转写</button>
+            </div>
+          </section>
+
+          <section class="text-card">
+            <h2>会议文字 / 转写稿</h2>
+            <textarea id="transcriptInput" placeholder="粘贴真实会议转写、聊天记录、会议纪要草稿，或使用后端音频转写结果..."></textarea>
+            <div class="controls">
+              <button id="analyzeBtn" type="button">分析会议文字</button>
+              <button id="clearBtn" type="button">清空</button>
+            </div>
+          </section>
+        </section>
+
+        <aside id="analysisPane" class="right-pane">
+          <div class="analysis-head">
+            <h2>分析结果</h2>
+            <button id="collapseBtn" class="collapse-btn" type="button" aria-expanded="true">
+              <span class="collapse-indicator">收起</span>
+            </button>
+          </div>
+
+          <div id="analysisContent" class="analysis-content">
+            <section class="panel">
+              <h2>结构化纪要</h2>
+              <div id="summaryBox" class="result-box">
+                <p class="empty-text">输入后生成。</p>
+              </div>
+            </section>
+
+            <section class="panel">
+              <h2>待办事项</h2>
+              <div id="tasksBox" class="result-box">
+                <p class="empty-text">识别后显示。</p>
+              </div>
+            </section>
+
+            <section class="panel">
+              <h2>思维导图</h2>
+              <div id="mindmapBox" class="result-box">
+                <p class="empty-text">分析后生成。</p>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </main>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

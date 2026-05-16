@@ -1,0 +1,11 @@
+node_modules/
+models/huggingface/
+uploads/
+
+*.log
+.env
+.env.*
+
+.DS_Store
+Thumbs.db
+.vscode/

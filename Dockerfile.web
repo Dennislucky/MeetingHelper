@@ -1,0 +1,14 @@
+FROM node:20-bookworm-slim
+
+ENV FRONTEND_PORT=5173
+
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install --omit=dev
+
+COPY frontend ./frontend
+
+EXPOSE 5173
+
+CMD ["npm", "run", "start:web"]

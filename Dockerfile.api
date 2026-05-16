@@ -1,0 +1,31 @@
+FROM node:20-bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONIOENCODING=utf-8 \
+    PYTHONUTF8=1 \
+    PORT=3000 \
+    USE_HF_ASR=1 \
+    USE_HF_SUMMARY=1
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        python3 \
+        python3-pip \
+        ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY package.json ./
+COPY requirements.txt ./
+
+RUN npm install --omit=dev \
+    && python3 -m pip install --no-cache-dir -r requirements.txt
+
+COPY server ./server
+COPY models ./models
+
+EXPOSE 3000
+
+CMD ["npm", "run", "start:api"]
