@@ -24,8 +24,11 @@ RUN npm install --omit=dev \
     && python3 -m pip install --no-cache-dir -r requirements.txt
 
 COPY server ./server
-COPY models ./models
+COPY start-api.sh ./start-api.sh
+
+RUN mkdir -p /app/models/huggingface \
+    && chmod +x /app/start-api.sh
 
 EXPOSE 3000
 
-CMD ["npm", "run", "start:api"]
+CMD ["/bin/sh", "/app/start-api.sh"]
